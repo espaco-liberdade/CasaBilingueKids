@@ -9,10 +9,15 @@
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
         
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             background-color: #f4f6f7;
             margin: 0;
-            padding: 20px;
+            padding: 16px;
+            -webkit-tap-highlight-color: transparent;
         }
         
         /* Container Principal do Sumário */
@@ -80,6 +85,7 @@
         .chapter-list {
             list-style: none;
             padding: 0;
+            margin: 0;
         }
         
         .chapter-item {
@@ -93,7 +99,7 @@
             overflow: hidden;
         }
         
-        /* O Link cobre todo o item */
+        /* O Link cobre todo o item para clique/toque confortável */
         .chapter-link {
             display: flex;
             align-items: center;
@@ -101,12 +107,16 @@
             text-decoration: none;
             color: inherit;
             width: 100%;
-            height: 100%;
+            min-height: 54px;
         }
         
         .chapter-item:hover {
             transform: translateX(5px);
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .chapter-item:active {
+            transform: scale(0.99);
         }
         
         .chapter-number {
@@ -115,6 +125,8 @@
             color: #95a5a6;
             min-width: 40px;
             margin-right: 15px;
+            text-align: center;
+            flex-shrink: 0;
         }
         
         .chapter-title {
@@ -122,14 +134,16 @@
             font-size: 1.05em;
             flex-grow: 1;
             color: #34495e;
+            line-height: 1.35;
         }
         
         .chapter-icon {
             font-size: 1.4em;
             margin-right: 15px;
+            flex-shrink: 0;
         }
         
-        /* Cores alternadas */
+        /* Cores alternadas dos capítulos */
         .chapter-item:nth-child(4n+1) { border-left-color: #3498db; background-color: #ebf5fb; }
         .chapter-item:nth-child(4n+2) { border-left-color: #e74c3c; background-color: #fdedec; }
         .chapter-item:nth-child(4n+3) { border-left-color: #f1c40f; background-color: #fef9e7; }
@@ -144,19 +158,34 @@
         .chapter-item.aula-zero { border-left-color: #9b59b6; background-color: #f4ecf7; }
         .chapter-item.aula-zero .chapter-number { color: #9b59b6; }
 
-        /* Estilo para o Módulo de Sílabas - Destaque Especial */
+        /* Estilo para o Módulo de Sílabas - Destaque Especial Laranja */
         .chapter-item.syllable-module { 
             border-left: 8px solid #f39c12; 
             background-color: #fff8e1; 
-            animation: pulse 2s infinite;
+            animation: pulse-orange 2s infinite;
         }
         .chapter-item.syllable-module .chapter-number { color: #f39c12; font-size: 1.4em; }
         .chapter-item.syllable-module .chapter-title { color: #d35400; font-weight: 700; }
 
-        @keyframes pulse {
+        /* Estilo para o Módulo de Matemática Bilíngue - Destaque Especial Verde-Esmeralda */
+        .chapter-item.math-module { 
+            border-left: 8px solid #16a085; 
+            background-color: #e8f8f5; 
+            animation: pulse-teal 2s infinite;
+        }
+        .chapter-item.math-module .chapter-number { color: #16a085; font-size: 1.4em; }
+        .chapter-item.math-module .chapter-title { color: #0e6251; font-weight: 700; }
+
+        @keyframes pulse-orange {
             0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.4); }
             70% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
             100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+        }
+
+        @keyframes pulse-teal {
+            0% { box-shadow: 0 0 0 0 rgba(22, 160, 133, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(22, 160, 133, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 160, 133, 0); }
         }
 
         .footer-note {
@@ -182,6 +211,37 @@
         }
         .compatibility-note ol { padding-left: 20px; margin-bottom: 0; }
         .compatibility-note li { margin-bottom: 5px; }
+
+        /* Ajustes responsivos para telas pequenas (celulares) */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            #sumario-livro {
+                padding: 24px 16px;
+            }
+            .book-title {
+                font-size: 28px;
+            }
+            .book-subtitle {
+                font-size: 15px;
+            }
+            .chapter-link {
+                padding: 13px 12px;
+            }
+            .chapter-number {
+                min-width: 30px;
+                margin-right: 10px;
+                font-size: 1.05em;
+            }
+            .chapter-icon {
+                margin-right: 10px;
+                font-size: 1.25em;
+            }
+            .chapter-title {
+                font-size: 0.95em;
+            }
+        }
     </style>
 </head>
 <body>
@@ -204,12 +264,21 @@
                 </a>
             </li>
 
-            <!-- NOVO MÓDULO: SÍLABAS BILÍNGUE -->
+            <!-- MÓDULO ESPECIAL: SÍLABAS BILÍNGUE -->
             <li class="chapter-item syllable-module">
                 <a href="https://espaco-liberdade.github.io/silabasbilingue/" class="chapter-link">
                     <span class="chapter-number">⭐</span>
                     <span class="chapter-icon">🔤</span>
                     <span class="chapter-title">MÓDULO ESPECIAL: Sílabas Bilíngue (Menu de Aulas)</span>
+                </a>
+            </li>
+
+            <!-- MÓDULO ESPECIAL: MATEMÁTICA BILÍNGUE -->
+            <li class="chapter-item math-module">
+                <a href="https://espaco-liberdade.github.io/matematicabilingue" class="chapter-link">
+                    <span class="chapter-number">⭐</span>
+                    <span class="chapter-icon">🔢</span>
+                    <span class="chapter-title">MÓDULO ESPECIAL: Matemática Bilíngue (Menu de Aulas)</span>
                 </a>
             </li>
 
@@ -298,7 +367,7 @@
                 <a href="https://espaco-liberdade.github.io/Kids11/" class="chapter-link">
                     <span class="chapter-number">11</span>
                     <span class="chapter-icon">🌙</span>
-                    <span class="chapter-title">Jantar em Família e Hora de Relaxar! (Dinner & Relax!)</span>
+                    <span class="chapter-title">Jantar em Família e Hora de Relaxar! (Dinner &amp; Relax!)</span>
                 </a>
             </li>
             <!-- Aula 12 -->
